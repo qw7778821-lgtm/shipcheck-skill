@@ -63,4 +63,20 @@ class ReleaseTests(TestCase):
         self.exe.unlink()
         with self.assertRaises(ValueError):self.check()
 
+    def test_file_is_also_folder(self):
+        for names in [('Mac.app','mac.APP/file'),('mac.APP/file','Mac.app')]:
+            with self.subTest(names=names):
+                with ZipFile(self.root/self.names[0],'w') as z:
+                    for name in names:
+                        z.writestr(name,'test')
+                with self.assertRaises(ValueError):
+                    self.check(write=True)
+                self.assertFalse((self.root/SUMS).exists())
+
+    def test_normal_folder_after_child(self):
+        with ZipFile(self.root/self.names[0],'w') as z:
+            z.writestr('Mac.app/Contents/file','test')
+            z.writestr('Mac.app/','')
+        self.check()
+
 if __name__=="__main__":main()

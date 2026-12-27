@@ -48,6 +48,8 @@ def snapshot(path):
 def inspect_zip(path):
     with zipfile.ZipFile(path) as z:
         seen = set()
+        # Include implicit folders even if the archive has no directory entries.
+        paths = []
         total = 0
         for item in z.infolist():
             parts = item.filename.rstrip("/").split("/")
@@ -55,10 +57,16 @@ def inspect_zip(path):
             if (not all(portable(n) for n in parts) or normalized in seen
                     or stat.S_ISLNK(item.external_attr >> 16)):
                 raise ValueError("Check ZIP paths, duplicates or links: " + path.name)
+            paths.append((tuple(key(n) for n in parts),item.is_dir()))
             seen.add(normalized)
             total += item.file_size
             if total > 2**31 or len(seen)>50000:
                 raise ValueError("ZIP exceeds inspection limits: " + path.name)
+        paths.sort()
+        # A file precedes its first descendant in component-wise order.
+        for (prefix,is_dir),(following,_) in zip(paths,paths[1:]):
+            if not is_dir and following[:len(prefix)]==prefix:
+                raise ValueError("ZIP file/directory collision: "+path.name)
         if not total or z.testzip() is not None:
             raise ValueError("Empty or damaged ZIP: " + path.name)
 
