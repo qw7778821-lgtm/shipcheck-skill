@@ -10,6 +10,14 @@ Check a release folder against the expected files and saved GitHub metadata. Off
 
 ## 一句话开始
 
+已安装 Node.js 和 npx 时，可在终端运行下面这条命令，按提示选择助手。也可以直接下载上面的 ZIP。
+
+```sh
+npx skills add qw7778821-lgtm/shipcheck-skill --skill shipcheck
+```
+
+[关于 CLI 与匿名安装统计](https://skills.sh/docs/faq)
+
 解压后将整个 shipcheck 文件夹放进支持 SKILL.md 的助手技能目录，或把文件夹交给助手，告诉它：
 
 > 用 Shipcheck 核对这一版 Mac 和 Windows 的交付包。把实测文件与 GitHub 正式附件逐一比较，列出没有证据的地方。只检查，别发布。

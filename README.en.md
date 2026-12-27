@@ -8,6 +8,14 @@ Check a release folder against the expected files and saved GitHub metadata. Off
 
 ## Getting started
 
+With Node.js and npx, run this command and select your agent. Prefer a manual install? Use the ZIP above.
+
+```sh
+npx skills add qw7778821-lgtm/shipcheck-skill --skill shipcheck
+```
+
+[CLI and anonymous install statistics](https://skills.sh/docs/faq)
+
 Unzip the skill and point your agent at [SKILL.md](SKILL.md). Ask it to compare your tested files with a saved release response. Python 3.9+ is required. No other dependencies.
 
 ```sh
