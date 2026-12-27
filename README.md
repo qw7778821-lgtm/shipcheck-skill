@@ -1,10 +1,12 @@
-![Shipcheck](cover.png)
-
 # Shipcheck · 发布核对
 
-假如你测试过的程序叫 App.exe，重新打包后它还叫 App.exe。用户最后拿到的，是哪一个？
+同名安装包可能来自两次构建。把本地测试包和 GitHub 发布记录对照，找出错传、漏传和内容变化。
 
-[下载通用 Skill](https://github.com/qw7778821-lgtm/shipcheck-skill/releases/latest/download/shipcheck-skill.zip)　·　[查看说明](SKILL.md)　·　[MIT](LICENSE)
+Check a release folder against the expected files and saved GitHub metadata. Offline and read-only by default. [English →](README.en.md)
+
+**[看核对演示](https://qw7778821-lgtm.github.io/#shipcheck-skill)**　·　[下载 Skill · ZIP](https://github.com/qw7778821-lgtm/shipcheck-skill/releases/latest/download/shipcheck-skill.zip)
+
+[![同名安装包可能来自两次构建。把本地测试包和 GitHub 发布记录对照，找出错传、漏传和内容变化。](demo.gif)](https://qw7778821-lgtm.github.io/#shipcheck-skill)
 
 ## 一句话开始
 
@@ -35,3 +37,9 @@ Windows 可将 python3 换成 py -3。release.json 是 GitHub 的单条 Release 
 ## Development
 
 Run `python3 -m unittest -v` and then `python3 pack.py` in a clean checkout. The distribution includes only the instructions, checker and license. This is an independent, offline release artifact checker. The [open-sourcing skill](https://github.com/trailofbits/skills/tree/main/plugins/open-sourcing/skills/open-sourcing) inspired the narrow focus on release evidence.
+
+如果它帮你在发布前发现了问题，欢迎点 Star。
+
+---
+
+[Silk Web](https://github.com/qw7778821-lgtm/silk-web)　·　[Flow Island · 灵境岛](https://github.com/qw7778821-lgtm/flow-island)　·　[QW Studio](https://qw7778821-lgtm.github.io/)　·　[MIT](LICENSE)
